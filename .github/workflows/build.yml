@@ -10,6 +10,10 @@ on:
         description: "tv, mobile, music (Orbit Music) or music-tv (Orbit Music + Apple TV)"
         required: true
         default: tv
+      runner:
+        description: "GitHub's Mac to build on (xcode-27 by default; macos-26 / macos-latest when it is busy)"
+        required: false
+        default: xcode-27
 
 concurrency:
   group: build-${{ inputs.app }}
@@ -24,7 +28,7 @@ env:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 150
     steps:
       - name: Choose
